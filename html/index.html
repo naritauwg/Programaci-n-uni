@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda de Skins - Fortnite</title>
+    <style>
+        /* Estilos básicos para darle el "look" gamer */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a2e;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        header {
+            background-color: #16213e;
+            width: 100%;
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 3px solid #e94560;
+        }
+        header h1 { margin: 0; color: #0f3460; text-shadow: 2px 2px #e94560; font-size: 2.5rem; }
+        
+        .container {
+            display: flex;
+            width: 90%;
+            max-width: 1200px;
+            margin-top: 20px;
+            gap: 20px;
+        }
+
+        /* Sección de Productos */
+        .productos {
+            flex: 2;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .skin-card {
+            background-color: #0f3460;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .skin-card:hover { transform: scale(1.05); }
+        .skin-card img {
+            width: 100%;
+            border-radius: 8px;
+            background-color: #fff; /* Fondo blanco por si la imagen es transparente */
+        }
+        .skin-card h3 { margin: 10px 0 5px; }
+        .skin-card p { color: #e94560; font-weight: bold; font-size: 1.2rem; }
+        button {
+            background-color: #e94560;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+        }
+        button:hover { background-color: #d1304b; }
+
+        /* Sección del Carrito y Checkout */
+        .carrito {
+            flex: 1;
+            background-color: #16213e;
+            padding: 20px;
+            border-radius: 10px;
+            height: fit-content;
+        }
+        .carrito ul { list-style: none; padding: 0; }
+        .carrito li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #0f3460;
+            padding-bottom: 5px;
+        }
+        .total { font-size: 1.5rem; font-weight: bold; margin-top: 20px; text-align: right; color: #e94560;}
+        
+        /* Formulario de usuario */
+        .checkout-form { margin-top: 20px; }
+        .checkout-form input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #0f3460;
+            background-color: #1a1a2e;
+            color: white;
+            box-sizing: border-box;
+        }
+        .btn-pagar { background-color: #4caf50; font-size: 1.1rem; padding: 15px;}
+        .btn-pagar:hover { background-color: #45a049; }
+        
+        .nota-seguridad { font-size: 0.8rem; color: #aaa; text-align: center; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>DropZone Skins</h1>
+    </header>
+
+    <div class="container">
+        <div class="productos">
+            <div class="skin-card">
+                <img src="https://via.placeholder.com/200x200/4a0e4e/ffffff?text=Raven" alt="Skin Raven">
+                <h3>Raven</h3>
+                <p>2000 V-Bucks ($19.99)</p>
+                <button onclick="agregarAlCarrito('Raven', 19.99)">Añadir al Carrito</button>
+            </div>
+            <div class="skin-card">
+                <img src="https://via.placeholder.com/200x200/ff9900/ffffff?text=Peely" alt="Skin Peely">
+                <h3>Peely</h3>
+                <p>1500 V-Bucks ($14.99)</p>
+                <button onclick="agregarAlCarrito('Peely', 14.99)">Añadir al Carrito</button>
+            </div>
+            <div class="skin-card">
+                <img src="https://via.placeholder.com/200x200/00cccc/ffffff?text=Aura" alt="Skin Aura">
+                <h3>Aura</h3>
+                <p>800 V-Bucks ($7.99)</p>
+                <button onclick="agregarAlCarrito('Aura', 7.99)">Añadir al Carrito</button>
+            </div>
+        </div>
+
+        <div class="carrito">
+            <h2>Tu Carrito 🛒</h2>
+            <ul id="lista-carrito">
+                <li>El carrito está vacío</li>
+            </ul>
+            <div class="total">Total: $<span id="total-precio">0.00</span></div>
+
+            <form class="checkout-form" id="formulario-pago">
+                <h3>Datos del Comprador</h3>
+                <input type="text" id="nombre" placeholder="Nombre completo" required>
+                <input type="email" id="correo" placeholder="Correo electrónico" required>
+                
+                <button type="submit" class="btn-pagar">Ir a Pasarela de Pago Segura</button>
+                <p class="nota-seguridad">🔒 Serás redirigido a un entorno seguro (Stripe/PayPal) para introducir tu tarjeta.</p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let carrito = [];
+        let total = 0;
+
+        function agregarAlCarrito(nombre, precio) {
+            carrito.push({ nombre, precio });
+            total += precio;
+            actualizarCarrito();
+        }
+
+        function actualizarCarrito() {
+            const lista = document.getElementById('lista-carrito');
+            const totalPrecio = document.getElementById('total-precio');
+            
+            lista.innerHTML = ''; // Limpiamos la lista visual
+
+            if (carrito.length === 0) {
+                lista.innerHTML = '<li>El carrito está vacío</li>';
+            } else {
+                carrito.forEach((item, index) => {
+                    lista.innerHTML += `<li>${item.nombre} <span>$${item.precio.toFixed(2)}</span></li>`;
+                });
+            }
+            
+            totalPrecio.innerText = total.toFixed(2);
+        }
+
+        // Manejar el envío del formulario
+        document.getElementById('formulario-pago').addEventListener('submit', function(e) {
+            e.preventDefault(); // Evita que la página se recargue
+            
+            if (carrito.length === 0) {
+                alert("¡Epale! Tu carrito está vacío. Agrega una skin primero.");
+                return;
+            }
+
+            const nombre = document.getElementById('nombre').value;
+            const correo = document.getElementById('correo').value;
+
+            // Aquí es donde en un proyecto real conectarías con la API de Stripe o PayPal.
+            alert(`¡Listo ${nombre}! En un proyecto real, aquí se abriría la ventana segura para meter la tarjeta y cobrar los $${total.toFixed(2)}. Los datos de compra se enviarían a: ${correo}`);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+    "A": {
+        "id_producto": "A",
+        "nombre": "X",
+        "categoria": "C",
+        "cantidad": 12,
+        "precio": 1.0
+    }
+}
